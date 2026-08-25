@@ -1,0 +1,6 @@
+# QEMU -cpu max：全扩展（含 V、ZPM 伞形 token），VLEN 默认 128
+board: qemu-max
+isa: "rv64imafdcv_sstc_svpbmt_zicbom_zicboz_zicbop_zihintpause_sscofpmf_zpm"
+vlen: 128
+cores: 8
+os: linux

@@ -1,0 +1,5 @@
+bundles/*.tar.gz
+results/history/
+__pycache__/
+*.pyc
+

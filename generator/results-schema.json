@@ -1,0 +1,18 @@
+{
+  "schema_version": "v1",
+  "description": "厂商侧回传的结果格式定义（runner.sh 在真机/guest 上执行后产出 results/results.json）",
+  "fields": {
+    "schema_version": "string，固定 'v1'",
+    "bundle_id": "string，本结果对应的执行包 id",
+    "target": "string，板卡代号（来自 hw-config 的 board 字段）",
+    "date": "string，YYYYmmdd-HHMMSS（厂商侧执行时间）",
+    "manifest_ref": "string，执行包 manifest.yaml 的 sha256",
+    "hw_config_ref": "string，执行包 hw-config.yaml 的 sha256",
+    "tests": "数组：每项 {test, status, ...}；status ∈ PASS|FAIL|SKIP|XFAIL|XPASS|ERROR",
+    "summary": "{total, pass, fail, skip, xfail, xpass, overall}；overall ∈ PASS|FAIL"
+  },
+  "compat": {
+    "kernelci-riscv(#49)": "数组结构直接兼容（tests 为数组）",
+    "kernelci-riscv-li3a(K1)": "其 map 结构（{tests:{name:status}}）可用 check-results.py --convert-li3a 转换"
+  }
+}

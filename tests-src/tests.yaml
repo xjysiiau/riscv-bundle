@@ -1,0 +1,31 @@
+# 测试源清单：bundle 生成器据此裁剪与打包
+# requires: 进入 bundle 的条件（AND 语义，⊆ hw-config 扩展集合）
+# expected_fail_when: 项被包含且配置含这些扩展时，预期失败（登记 XFAIL）
+schema_version: v1
+
+items:
+  - id: cpuinfo
+    path: cpuinfo/run.sh
+    requires: []
+    expect_exts_from_config: true   # 把 hw-config 的单字母扩展注入 REQUIRED_EXTS
+
+  - id: vector
+    path: vector/run.sh
+    files: [vector_add]             # 预编译静态二进制（构建产物）
+    requires: [v]
+
+  - id: kselftest
+    path: kselftest/run.sh
+    requires: []
+    items:
+      - {id: kselftest/hwprobe/hwprobe,           subdir: hwprobe,   bin: hwprobe,           timeout: 60}
+      - {id: kselftest/hwprobe/cbo,               subdir: hwprobe,   bin: cbo,               timeout: 60}
+      - {id: kselftest/hwprobe/which-cpus,        subdir: hwprobe,   bin: which-cpus,        timeout: 60}
+      - {id: kselftest/vector/vstate_prctl,       subdir: vector,    bin: vstate_prctl,      timeout: 120, requires: [v]}
+      - {id: kselftest/vector/v_initval,          subdir: vector,    bin: v_initval,         timeout: 120, requires: [v]}
+      - {id: kselftest/vector/vstate_ptrace,      subdir: vector,    bin: vstate_ptrace,     timeout: 180, requires: [v]}
+      - {id: kselftest/vector/validate_v_ptrace,  subdir: vector,    bin: validate_v_ptrace, timeout: 120, requires: [v]}
+      - {id: kselftest/sigreturn/sigreturn,       subdir: sigreturn, bin: sigreturn,         timeout: 60}
+      - {id: kselftest/abi/pointer_masking,       subdir: abi,       bin: pointer_masking,   timeout: 60,
+         requires: [zpm], expected_fail_when: [zpm]}
+      - {id: kselftest/mm/run_mmap.sh,            subdir: mm,        bin: run_mmap.sh,       timeout: 120}

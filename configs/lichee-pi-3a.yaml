@@ -1,0 +1,12 @@
+# Lichee Pi 3A / SpacemiT K1（事实来自 Acidmoon/kernelci-riscv-li3a 的
+# results/2026-08-24-bootchain.md 转录的 /proc/cpuinfo 原文）
+board: lichee-pi-3a
+model: "SiPEED LPi3A Board"
+soc: "SpacemiT K1"
+isa: "rv64imafdcv_sscofpmf_sstc_svpbmt_zicbom_zicboz_zicbop_zihintpause"
+vlen: 256
+cores: 8
+memory: null          # 未采集（"缺失即未知"原则）
+serial: {device: ttyS0, baud: 115200}
+boot: "uboot->opensbi->kernel"
+os: linux

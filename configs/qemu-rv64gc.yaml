@@ -1,0 +1,5 @@
+# QEMU -cpu rv64：基础 rv64gc，无 V 无 H 无 ZPM（裁剪路径验证）
+board: qemu-rv64gc
+isa: "rv64imafdc"
+cores: 8
+os: linux
