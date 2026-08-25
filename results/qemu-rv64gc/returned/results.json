@@ -1,0 +1,47 @@
+{
+  "schema_version": "v1",
+  "bundle_id": "bundle-qemu-rv64gc-20260825",
+  "target": "qemu-rv64gc",
+  "date": "20260825-145329",
+  "manifest_ref": "87c141c40fb79a46af646e24dfd1fbdeddf28cc840aa5fa7689e0395f7c764a0",
+  "hw_config_ref": "e5e32d080a700c480dd32265a16f889d3d7d5b53b885c8bb180c4d8b77137f81",
+  "tests": [
+    {
+      "test": "cpuinfo",
+      "arch": "riscv64",
+      "isa": "rv64imafdcvh_zicbom_zicbop_zicboz_ziccrse_zicfilp_zicfiss_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zaamo_zabha_zacas_zalrsc_zawrs_zfa_zfbfmin_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbkb_zbkc_zbkx_zbs_zknd_zkne_zknh_zkr_zkt_zksed_zksh_ztso_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfbfmin_zvfbfwma_zvfh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smmpm_smnpm_smstateen_ssaia_sscofpmf_ssnpm_sstc_svadu_svinval_svnapot_svpbmt_svrsw60t59b_svvptc",
+      "required": "a,c,d,f,i,m",
+      "status": "PASS",
+      "missing": ""
+    },
+    {
+      "test": "kselftest/hwprobe/cbo",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/hwprobe/hwprobe",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/hwprobe/which-cpus",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/mm/run_mmap.sh",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/sigreturn/sigreturn",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "pass": 6,
+    "fail": 0,
+    "skip": 0,
+    "xfail": 0,
+    "xpass": 0,
+    "overall": "PASS"
+  }
+}

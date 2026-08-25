@@ -5,6 +5,8 @@
 set -u
 
 SD=$(cd "$(dirname "$0")" && pwd)
+# Bundle mode: 预编译标记/环境来自生成器烘焙的 tests/expect.env
+[ -f "$SD/../expect.env" ] && . "$SD/../expect.env"
 SRC="$SD/vector_add.c"
 OUT=${OUT:-$SD/build}
 BIN="$SD/build/vector_add"      # 二进制固定在包内 build/，与结果输出 OUT 解耦

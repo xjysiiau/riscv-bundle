@@ -1,0 +1,10 @@
+# 统一文本文件行尾：脚本/配置一律 LF，杜绝 Windows CRLF 混入执行包
+* text=auto
+*.sh   text eol=lf
+*.py   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.txt  text eol=lf
+*.env  text eol=lf

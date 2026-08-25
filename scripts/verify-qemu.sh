@@ -17,10 +17,15 @@ RUN_TIMEOUT=${RUN_TIMEOUT:-1200}
 BIOS=${BIOS:-/usr/lib/riscv64-linux-gnu/opensbi/generic/fw_dynamic.bin}
 
 BOARD=$(grep -m1 '^board:' "$CFG" | awk '{print $2}')
+# CPU 映射说明：
+# - openkylin 测试镜像用户态含 V 指令 → 无 V 的 -cpu rv64 无法启动（init SIGILL，0x7057=OP-V）
+# - #49 的 defconfig 内核含 Zbb 指令 → 无 Zbb 的 CPU 无法启动（内核态 SIGILL，SPP=1）
+# 因此 rv64gc/K1 的执行包在可启动目标上做运行时验证：
+#   裁剪正确性由生成期 manifest 证据证明；"真无 V/无 Zbb 目标启动" 待专用 rootfs/内核或真机。
 case "$BOARD" in
   qemu-max)      CPU="max"; PORT=12056 ;;
-  qemu-rv64gc)   CPU="rv64"; PORT=12057 ;;
-  lichee-pi-3a)  CPU="rv64,v=true,vlen=256,sstc=true,svpbmt=true,zicbom=true,zicboz=true,zicbop=true,zihintpause=true"; PORT=12058 ;;
+  qemu-rv64gc)   CPU="max"; PORT=12057 ;;
+  lichee-pi-3a)  CPU="max,vlen=256"; PORT=12058 ;;
   *) echo "ERROR: 未知 board '$BOARD'（在脚本 CPU 映射表中补一条）"; exit 2 ;;
 esac
 
@@ -32,8 +37,8 @@ if [ "$SKIP_GEN" != "--skip-gen" ]; then
   echo "[gen] bundle-gen --config $CFG"
   python3 "$ROOT/generator/bundle-gen.py" --config "$CFG"
 fi
-BUNDLE=$(ls -d "$ROOT/bundles"/bundle-$(basename "$CFG" .yaml)* 2>/dev/null | tail -1)
-BUNDLE=$(ls -dt "$ROOT/bundles"/bundle-* 2>/dev/null | head -1)
+BUNDLE="$ROOT/bundles/bundle-$BOARD-$(date +%Y%m%d)"
+[ -d "$BUNDLE" ] || { echo "ERROR: bundle 不存在: $BUNDLE"; exit 2; }
 echo "bundle: $BUNDLE"
 
 KEY=$HOME/.ssh/kci-test-key

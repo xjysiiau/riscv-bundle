@@ -9,7 +9,10 @@ RESULTS=${RESULTS_DIR:-$HERE/results}
 mkdir -p "$RESULTS"
 
 . "$HERE/tests/.meta"
+# 导出 expect.env（SKIP_BUILD/KSELFTEST_BUILD/REQUIRED_EXTS），子进程可见
+set -a
 . "$HERE/tests/expect.env"
+set +a
 
 echo "===== riscv-bundle runner ====="
 echo "bundle : $BUNDLE_ID"
@@ -25,9 +28,16 @@ while IFS= read -r line; do
   echo "===================== group: $g (timeout ${tmo}s) ====================="
   if OUT="$RESULTS" timeout "$tmo" bash "$HERE/tests/$g/run.sh"; then
     echo "[$g] OK"
+    if [ ! -f "$RESULTS/$g.json" ]; then
+      echo "{\"test\":\"$g\",\"status\":\"ERROR\",\"reason\":\"组通过但未产出结果文件\"}" > "$RESULTS/$g.json"
+      echo "[$g] WARNING: no json output (recorded as ERROR)"
+    fi
   else
     echo "[$g] FAILED"
     overall=FAIL
+    if [ ! -f "$RESULTS/$g.json" ]; then
+      echo "{\"test\":\"$g\",\"status\":\"ERROR\",\"reason\":\"组退出非零且未产出结果文件\"}" > "$RESULTS/$g.json"
+    fi
   fi
 done < "$HERE/tests/groups.txt"
 
@@ -55,7 +65,7 @@ executed = sum(1 for s in st if s in ("PASS", "FAIL", "XFAIL"))
 if executed == 0:
     overall = "FAIL"
 else:
-    overall = "FAIL" if "FAIL" in st else "PASS"
+    overall = "FAIL" if ("FAIL" in st or "ERROR" in st) else "PASS"
 out = {
     "schema_version": schema_version,
     "bundle_id": bundle_id,
@@ -77,5 +87,6 @@ print("results.json:", overall, "(pass=%d fail=%d skip=%d xfail=%d xpass=%d)" % 
     out["summary"]["xfail"], out["summary"]["xpass"]))
 PY
 
-echo "OVERALL: $overall"
-grep -q '"overall": "FAIL"' "$RESULTS/results.json" && exit 1 || exit 0
+FINAL=$(grep -o '"overall": "[A-Z]*"' "$RESULTS/results.json" | head -1 | cut -d'"' -f4)
+echo "OVERALL: ${FINAL:-FAIL}"
+grep -q '"overall": "PASS"' "$RESULTS/results.json" && exit 0 || exit 1

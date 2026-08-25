@@ -1,0 +1,7 @@
+result | cpuinfo | kselftest/abi/pointer_masking | kselftest/hwprobe/cbo | kselftest/hwprobe/hwprobe | kselftest/hwprobe/which-cpus | kselftest/mm/run_mmap.sh | kselftest/sigreturn/sigreturn | kselftest/vector/v_initval | kselftest/vector/validate_v_ptrace | kselftest/vector/vstate_prctl | kselftest/vector/vstate_ptrace | vector | overall
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+bundle-qemu-max-20260825 | PASS | XFAIL | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS
+bundle-qemu-rv64gc-20260825 | PASS | — | PASS | PASS | PASS | PASS | PASS | — | — | — | — | — | PASS
+bundle-lichee-pi-3a-20260825 | PASS | — | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS
+
+状态语义: PASS/FAIL/SKIP/XFAIL(已知上游失败)/XPASS(上游已修复)/—(该包不含此测试)

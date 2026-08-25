@@ -1,5 +1,13 @@
+# 生成物：执行包 tarball 与解包目录均不入库（可随时重新生成）
 bundles/*.tar.gz
-results/history/
+bundles/*/
+# 构建产物树
+tests-src/build/
+# 验证过程噪声（仅保留厂商回传的 results.json 作为证据）
+results/*/qemu.log
+results/*/guest-run.log
+results/known_hosts
+results/*/known_hosts
+results/*/returned/kselftest-work/
 __pycache__/
 *.pyc
-

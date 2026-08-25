@@ -68,6 +68,16 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+TEXT_SUFFIXES = (".sh", ".py", ".env", ".txt", ".yaml", ".yml", ".json", ".md")
+
+
+def copy_text(src, dst):
+    """以 LF 行尾复制文本文件（杜绝 Windows CRLF 混入执行包，guest bash 无法解析 CRLF）。"""
+    data = src.read_bytes().replace(b"\r\n", b"\n")
+    dst.write_bytes(data)
+    return dst
+
+
 def included(requires, exts):
     return set(requires or []) <= exts
 
@@ -82,8 +92,6 @@ def main():
     args = ap.parse_args()
 
     repo_root = Path(__file__).resolve().parent.parent
-    def rp(p):
-        return p if p.is_absolute() else (Path.cwd() if not p.exists() else p)
 
     # 相对路径均以仓库根解析（支持在任意 cwd 下调用）
     config = args.config if args.config.is_absolute() else repo_root / args.config
@@ -121,7 +129,10 @@ def main():
         if not script.exists():
             die(f"测试脚本缺失: {script}")
         dst = tdir / script.name
-        shutil.copy2(script, dst)
+        if script.suffix in TEXT_SUFFIXES:
+            copy_text(script, dst)
+        else:
+            shutil.copy2(script, dst)
         files.append({"path": f"tests/{tid}/{script.name}", "sha256": sha256_file(dst)})
         # kselftest：整树拷贝预编译产物（build/ 下含各子目录二进制 + run_mmap.sh）
         if tid == "kselftest":
@@ -134,7 +145,10 @@ def main():
                 rel = f.relative_to(tree)
                 fdst = tdir / "build" / rel
                 fdst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, fdst)
+                if f.suffix in TEXT_SUFFIXES:
+                    copy_text(f, fdst)
+                else:
+                    shutil.copy2(f, fdst)
                 files.append({"path": f"tests/{tid}/build/{rel.as_posix()}",
                               "sha256": sha256_file(fdst)})
         else:
@@ -145,7 +159,10 @@ def main():
                     die(f"预构建产物缺失: {fsrc}（先运行 scripts/build-tests.sh）")
                 (tdir / "build").mkdir(exist_ok=True)
                 fdst = tdir / "build" / fname
-                shutil.copy2(fsrc, fdst)
+                if fsrc.suffix in TEXT_SUFFIXES:
+                    copy_text(fsrc, fdst)
+                else:
+                    shutil.copy2(fsrc, fdst)
                 files.append({"path": f"tests/{tid}/build/{fname}", "sha256": sha256_file(fdst)})
         entry = {"id": tid, "requires": req, "files": files}
         if item.get("expect_exts_from_config"):

@@ -1,0 +1,52 @@
+{
+  "test": "kselftest",
+  "status": "PASS",
+  "pass": 9,
+  "fail": 0,
+  "skip": 0,
+  "xfail": 1,
+  "xpass": 0,
+  "tests": [
+    {
+      "test": "kselftest/abi/pointer_masking",
+      "status": "XFAIL",
+      "rc": 1
+    },
+    {
+      "test": "kselftest/hwprobe/cbo",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/hwprobe/hwprobe",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/hwprobe/which-cpus",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/mm/run_mmap.sh",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/sigreturn/sigreturn",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/vector/v_initval",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/vector/validate_v_ptrace",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/vector/vstate_prctl",
+      "status": "PASS"
+    },
+    {
+      "test": "kselftest/vector/vstate_ptrace",
+      "status": "PASS"
+    }
+  ]
+}
